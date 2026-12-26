@@ -5,7 +5,7 @@ Token compression + memory layer for Hayula pipelines.
 ## Components
 
 - **compress.py** — 95+ CLI/text compression patterns (paths, stacktraces, JSON, logs, tables, git diffs, docker). Reduces token usage 40-90%. Ported from Rushd Pipeline v4.
-- **remember.py** — ACE-inspired bullet memory with n-gram dedup, helpful/harmful feedback, and grow-and-refine. SQLite-backed.
+- **remember.py** — Bullet memory with n-gram dedup, helpful/harmful feedback, and grow-and-refine. SQLite-backed.
 
 ## Usage
 

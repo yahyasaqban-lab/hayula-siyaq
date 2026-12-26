@@ -1,5 +1,5 @@
 """
-🐉 Siyaq Remember — ACE-Inspired Bullet Memory
+🐉 Siyaq Remember — Bullet Memory
 ===============================================
 Memory layer with de-duplication, helpful/harmful feedback, and grow-and-refine.
 Ported from Rushd Pipeline v4 → Hayula Pipeline v1
@@ -59,7 +59,7 @@ def _embedding_cosine(e1: str, e2: str) -> float:
 
 
 class Remember:
-    """ACE-Inspired Bullet Memory — learns from feedback."""
+    """Bullet Memory — learns from feedback."""
 
     def __init__(self, config: dict = None):
         self.config = config or {}

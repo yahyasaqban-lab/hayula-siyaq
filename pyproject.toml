@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hayula-siyaq"
+version = "2.0.0"
+description = "Siyaq — safe, recoverable context compression + adaptive bullet memory + MCP server & cache-safe proxy for coding agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Yahya Saqban", email = "yahya@hayulalabs.dev"},
+]
+keywords = ["llm", "tokens", "compression", "memory", "mcp", "coding-agent", "codex", "claude-code", "antigravity"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = []
+
+[project.optional-dependencies]
+tiktoken = ["tiktoken>=0.7.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+siyaq = "siyaq.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yahyasaqban-lab/hayula-siyaq"
+Repository = "https://github.com/yahyasaqban-lab/hayula-siyaq"
+
+[tool.setuptools.packages.find]
+include = ["siyaq*"]

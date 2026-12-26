@@ -1,0 +1,12 @@
+{
+  "name": "siyaq",
+  "description": "Safe recoverable context compression (CCR), concise technical prose, and adaptive bullet memory for coding agents.",
+  "version": "2.0.0",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "siyaq": {
+      "command": "siyaq",
+      "args": ["mcp"]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "siyaq",
+  "displayName": "Siyaq",
+  "description": "Safe recoverable context compression (CCR), concise technical prose, and adaptive bullet memory.",
+  "version": "2.0.0",
+  "author": {
+    "name": "Yahya Saqban",
+    "url": "https://github.com/yahyasaqban-lab"
+  },
+  "skills": "./skills/"
+}

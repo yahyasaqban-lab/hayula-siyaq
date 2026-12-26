@@ -1,0 +1,20 @@
+{
+  "name": "siyaq",
+  "version": "2.0.0",
+  "description": "Safe recoverable context compression (CCR), concise technical prose, and adaptive bullet memory.",
+  "author": {
+    "name": "Yahya Saqban",
+    "url": "https://github.com/yahyasaqban-lab"
+  },
+  "homepage": "https://github.com/yahyasaqban-lab/hayula-siyaq",
+  "repository": "https://github.com/yahyasaqban-lab/hayula-siyaq",
+  "license": "MIT",
+  "keywords": [
+    "tokens",
+    "compression",
+    "memory",
+    "mcp",
+    "productivity"
+  ],
+  "skills": "./skills/"
+}

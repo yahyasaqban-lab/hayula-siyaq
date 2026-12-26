@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "siyaq": {
+      "command": "siyaq",
+      "args": ["mcp"]
+    }
+  }
+}

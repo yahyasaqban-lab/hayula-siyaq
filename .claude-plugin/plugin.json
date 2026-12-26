@@ -1,0 +1,48 @@
+{
+  "name": "siyaq",
+  "version": "2.0.0",
+  "description": "Safe recoverable context compression (CCR), concise technical prose, and adaptive bullet memory for coding agents.",
+  "author": {
+    "name": "Yahya Saqban",
+    "url": "https://github.com/yahyasaqban-lab"
+  },
+  "skills": "./skills/",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v python3 >/dev/null 2>&1 || exit 0; python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/session_start.py\" --agent claude",
+            "timeout": 10,
+            "statusMessage": "Loading Siyaq rules and bullet memory..."
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v python3 >/dev/null 2>&1 || exit 0; python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/session_start.py\" --agent claude --subagent",
+            "timeout": 10,
+            "statusMessage": "Loading Siyaq rules for subagent..."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v python3 >/dev/null 2>&1 || exit 0; python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/post_tool_use.py\" --agent claude",
+            "timeout": 10,
+            "statusMessage": "Checking output for Siyaq CCR archive..."
+          }
+        ]
+      }
+    ]
+  }
+}

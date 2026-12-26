@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "siyaq",
+  "description": "Safe recoverable context compression (CCR) + adaptive bullet memory for coding agents.",
+  "owner": {
+    "name": "Yahya Saqban",
+    "url": "https://github.com/yahyasaqban-lab"
+  },
+  "plugins": [
+    {
+      "name": "siyaq",
+      "description": "Safe CCR context compression, concise technical prose, and self-improving bullet memory.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

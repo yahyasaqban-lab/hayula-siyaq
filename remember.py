@@ -59,13 +59,18 @@ def _embedding_cosine(e1: str, e2: str) -> float:
 
 
 class Remember:
-    """Bullet Memory — learns from feedback."""
+    """Bullet Memory — learns from feedback with deterministic privacy guard."""
 
     def __init__(self, config: dict = None):
         self.config = config or {}
         db_path = self.config.get("memory_db", os.path.expanduser("~/.hayula-pipeline/memory.db"))
         os.makedirs(os.path.dirname(db_path), exist_ok=True)
         self.db_path = db_path
+        try:
+            from .guard import MemoryGuard
+        except ImportError:
+            from guard import MemoryGuard
+        self.guard = MemoryGuard()
         self._init_db()
 
     def _init_db(self):
@@ -107,7 +112,25 @@ class Remember:
         conn.commit()
         conn.close()
 
-    def add_bullet(self, category: str, content: str, source: str = "", tags: str = "") -> dict:
+    def add_bullet(
+        self,
+        category: str,
+        content: str,
+        source: str = "",
+        tags: str = "",
+        *,
+        enforce_guard: bool = True,
+    ) -> dict:
+        if enforce_guard:
+            verdict = self.guard.check(content)
+            if verdict["blocked"]:
+                return {
+                    "status": "blocked",
+                    "reason": verdict["reason"],
+                    "categories": verdict["categories"],
+                    "category": category,
+                }
+
         now = datetime.now().isoformat()
         bullet_id = uuid.uuid4().hex[:16]
         embedding = _make_embedding(content)
@@ -132,6 +155,20 @@ class Remember:
         conn.commit()
         conn.close()
         return {"status": "added", "bullet_id": bullet_id, "category": category}
+
+    def audit_bullets(self, category: str = None, limit: int = 500) -> dict:
+        """Audit stored active bullets into P0 (sensitive), P1 (duplicate), P2 (transient)."""
+        rows = self.get_bullets(category=category, limit=limit, sort_by="updated")
+        entries = [
+            {
+                "id": r.get("bullet_id"),
+                "category": r.get("category", ""),
+                "text": r.get("content", ""),
+                "updated_at": r.get("updated_at", ""),
+            }
+            for r in rows
+        ]
+        return self.guard.audit_entries(entries)
 
     def mark(self, bullet_id: str, helpful: bool = True) -> dict:
         conn = sqlite3.connect(self.db_path)

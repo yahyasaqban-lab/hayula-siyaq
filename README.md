@@ -5,12 +5,13 @@ Token compression + memory layer for Hayula pipelines.
 ## Components
 
 - **compress.py** — 104 CLI/text compression patterns across 11 categories (ANSI/control, build/test noise, Docker/K8s, git diffs, secrets/network, paths incl. Termux/Windows/macOS, stacktraces, JSON, logs/telemetry, tables, and repeating noise). Reduces token usage by 40–90% and supports `preserve_newlines=True` for CLI/code-safe compression. Ported from Rushd Pipeline v4.
-- **remember.py** — Bullet memory with n-gram dedup, helpful/harmful feedback, and grow-and-refine. SQLite-backed.
+- **remember.py** — Bullet memory with n-gram dedup, helpful/harmful feedback, grow-and-refine, and built-in privacy guard. SQLite-backed.
+- **guard.py** — Deterministic Tier-2 privacy write gate (blocks API keys, tokens, JWTs, passwords, IBANs, Luhn-validated payment cards, government IDs) and P0/P1/P2 hygiene auditor.
 
 ## Usage
 
 ```python
-from siyaq import Compress, Remember
+from siyaq import Compress, MemoryGuard, Remember
 
 c = Compress()
 print(c.status())  # {'active': True, 'patterns': 104, ...}
@@ -20,6 +21,10 @@ res = c.compress("<html><body>Hello   world</body></html>")
 
 # Line-preserving compression for CLI/log/diff outputs
 cli_res = c.compress(noisy_cli_output, preserve_newlines=True)
+
+# Deterministic memory privacy guard & audit
+g = MemoryGuard()
+assert g.check("api_key=sk-1234567890abcdef1234")["blocked"] is True
 
 r = Remember()
 r.add_bullet("coding", "Always check exit codes before parsing output")

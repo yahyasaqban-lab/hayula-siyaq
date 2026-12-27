@@ -121,3 +121,42 @@ def test_remember_add_dedup_and_feedback():
         b1 = r.add_bullet("coding", "Always verify exit codes before parsing CLI output")
         b2 = r.add_bullet("coding", "Always verify exit codes before parsing CLI output")
         assert b1["bullet_id"] == b2["bullet_id"]
+
+
+def test_memory_guard_blocks_secrets_and_audits_without_echoing():
+    from guard import MemoryGuard
+
+    g = MemoryGuard()
+    secret_key = "sk-1234567890abcdefghijklmnop"
+    res = g.check(f"Remember my OpenAI key is {secret_key}")
+    assert res["blocked"] is True
+    assert "api_key" in res["categories"]
+    assert secret_key not in res["reason"]
+
+    # IBAN (Kuwait format) and Arabic password blocked
+    assert g.check("IBAN: KW81CBKU0000000000001234560101")["blocked"] is True
+    assert g.check("كلمة المرور: MySecretPass99")["blocked"] is True
+
+    # Normal numbers & safe durable preferences allowed
+    assert g.check("Prefer Arabic reports and concise diffs")["allowed"] is True
+    assert g.check("Project budget reference 1234567890123")["allowed"] is True
+
+    # Redaction masks secret
+    red = g.redact(f"Use {secret_key} for dev")
+    assert secret_key not in red and "[REDACTED:api_key]" in red
+
+    # Remember enforces guard by default and audits legacy entries cleanly
+    with tempfile.TemporaryDirectory() as td:
+        db = os.path.join(td, "guarded.db")
+        r = Remember({"memory_db": db})
+        blocked = r.add_bullet("secrets", f"My key is {secret_key}")
+        assert blocked["status"] == "blocked"
+        assert r.get_bullets() == []
+
+        # Simulate legacy unsafe bullet + transient bullet
+        r.add_bullet("legacy", f"Legacy token {secret_key}", enforce_guard=False)
+        r.add_bullet("notes", "Today only test note")
+        audit = r.audit_bullets()
+        assert audit["p0_count"] == 1
+        assert audit["p2_count"] >= 1
+        assert secret_key not in str(audit)

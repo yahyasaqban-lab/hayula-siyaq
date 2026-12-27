@@ -1,7 +1,7 @@
 """
 🐉 Siyaq Compress — Token Compression Engine
 =============================================
-95+ CLI/text compression patterns that reduce token usage by 60-90%.
+43 CLI/text compression patterns that reduce token usage by 40-90%.
 Ported from Rushd Pipeline v4 → Hayula Pipeline v1
 """
 
@@ -10,7 +10,7 @@ from datetime import datetime
 
 
 class Compress:
-    """Token compression engine — 95+ patterns for CLI/text output."""
+    """Token compression engine — 43 patterns for CLI/text output."""
 
     def __init__(self, config: dict = None):
         self.config = config or {}
@@ -29,7 +29,7 @@ class Compress:
         }
 
     def _load_patterns(self):
-        """Load all 95+ compression patterns."""
+        """Load all 43 compression patterns."""
         self.patterns = []
 
         # ─── Path Patterns (10+ patterns) ──────────────────────

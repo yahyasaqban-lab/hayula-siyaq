@@ -1,6 +1,16 @@
-# Siyaq
+<p align="center">
+  <img src="docs/brand/x-header.png" alt="Hayula AI Lab — Matter takes form." width="100%">
+</p>
 
-Token compression + memory layer for Hayula pipelines.
+# Hayula Siyaq
+
+**Matter takes form.** · **المادة تأخذ شكلها** — *Sovereign, local-first AI*
+
+Token compression + memory layer for **Hayula AI Lab** pipelines.
+
+<p align="center">
+  <img src="docs/brand/four-part-bar.svg" alt="" width="100%" height="6">
+</p>
 
 ## Components
 
@@ -38,4 +48,8 @@ pytest -q
 
 ## Provenance
 
-Internal Hayula project — ported from Rushd Pipeline v4 → Hayula Pipeline v1. Built by Yahya Saqban (Hayula Labs), with AI assistance.
+Internal **Hayula AI Lab** project — ported from Rushd Pipeline v4 → Hayula Pipeline v1. Built by Yahya Saqban (Hayula AI Lab), with AI assistance.
+
+<p align="center">
+  <img src="docs/brand/tabooq-walk-dark.gif" alt="Tabooq walking" width="208">
+</p>
